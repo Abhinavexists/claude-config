@@ -558,3 +558,30 @@ test('an opened call is a card: command above output, long commands folded to 8 
     await ui.unmount()
   }
 })
+
+test('idle with only a background shell, the bar names the shell and the header keeps the last real turn', async ($, on) => {
+  mock.clock(on)
+  on('ui.panes', () => ({ value: [] }))
+  on('turn.start', (_, e) => ({ turnId: e.turnId }))
+  on('turn.complete', () => ({ text: '' }))
+  on('tool.call', () => ({
+    result: { stdout: '', stderr: '', interrupted: false, backgroundTaskId: 'b7' },
+    text: 'Command running in background with ID: b7. Output is being written to: /tmp/t/tasks/b7.output.',
+  }))
+  on('fs.stat', () => ({ value: { kind: 'file', size: 1, mtimeMs: 0, isLink: false } }))
+  on('fs.read', () => ({ value: 'ready\n' }))
+
+  await $.turn.start({ text: 'start the server', turnId: 'real' } as never)
+  await $.tool.call({ tool: 'Bash', command: 'serve', description: 'Start server', run_in_background: true })
+  await $.turn.complete({ turnId: 'real', answer: '', durationMs: 1, isAborted: false, reason: 'end_turn', text: '' } as never)
+  await $.turn.start({ text: '', turnId: 'wake' } as never)
+  await $.turn.complete({ turnId: 'wake', answer: '', durationMs: 1, isAborted: false, reason: 'end_turn', text: '' } as never)
+
+  const band = await $.ui.mount({ ...BAND, surface: 'terminal' })
+  expect(await band.find({ type: 'Text', text: /thinking/ })).toBeUndefined()
+  expect(await band.find({ type: 'Text', text: /◷ Start server/ })).toBeDefined()
+  await band.unmount()
+  const pane = await $.ui.mount({ ...PANE, surface: 'terminal' })
+  expect((await pane.find({ type: 'Text', text: /last turn/ }))?.text).toMatch(/1 calls$/)
+  await pane.unmount()
+})
