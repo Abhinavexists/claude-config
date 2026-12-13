@@ -63,6 +63,10 @@ instruction overrides them.
     adding a parallel path beside it. Parallel paths drift and contradict.
   - **Verify, don't reason.** Run it, probe it, measure it. "It should work" is not a
     check, and neither is a passing test that doesn't exercise the change.
+- **Leave no orphaned processes.** Before finishing a task, stop every process you
+  started (dev servers, watchers, background shells, browsers, tunnels, `nohup`/`&`
+  jobs) and check with `ps`/`lsof` that none is still running or re-parented to
+  launchd. Only stop processes you started; ask before stopping anything else.
 
 ## Comments
 
