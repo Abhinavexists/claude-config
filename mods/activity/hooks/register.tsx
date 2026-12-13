@@ -952,8 +952,14 @@ export const register: Register = on => {
       ]
     }
 
+    // A finished background task wakes a turn of its own; the header skips those empty ones for the last real turn.
+    const shownTurn = isTurnLive ? t : (turnRows.find(tr => tr.calls > 0) ?? t)
     const turnText =
-      t === undefined ? '' : isTurnLive ? `turn ${fmt(now - t.startedAt)} · ${t.calls} calls` : `last turn ${fmt((t.endedAt ?? now) - t.startedAt)} · ${t.calls} calls`
+      shownTurn === undefined
+        ? ''
+        : isTurnLive
+          ? `turn ${fmt(now - shownTurn.startedAt)} · ${shownTurn.calls} calls`
+          : `last turn ${fmt((shownTurn.endedAt ?? now) - shownTurn.startedAt)} · ${shownTurn.calls} calls`
     const status = [
       runningCount > 0 ? `▶ ${runningCount} running` : isTurnLive ? '▶ thinking' : '○ idle',
       backgroundCount > 0 ? `◷ ${backgroundCount} in background` : '',
@@ -1036,7 +1042,16 @@ export const register: Register = on => {
     const color = head !== undefined ? colorOf(head, now) : 'success'
     const agent = liveAgents[0]
     const tag = head !== undefined ? tagOf(head.tool) : agent !== undefined ? { tag: agent.type, color: 'suggestion' } : undefined
-    const label = head !== undefined ? head.label : agent !== undefined ? agent.description : hasTodos && td.active ? `→ ${td.active}` : '▶ thinking'
+    const label =
+      head !== undefined
+        ? head.label
+        : agent !== undefined
+          ? agent.description
+          : hasTodos && td.active
+            ? `→ ${td.active}`
+            : isTurnLive
+              ? '▶ thinking'
+              : `◷ ${background[0]?.label ?? 'background work'}`
     const time = head !== undefined ? ` ${fmt(now - head.startedAt)}` : ''
     const controls = (isPaneShown ? 0 : 20) + 10
     const room = width - barWidth - facts.length - controls - time.length - (tag ? tag.tag.length + 3 : 1) - 4
