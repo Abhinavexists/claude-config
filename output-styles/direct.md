@@ -27,7 +27,7 @@ Use plain prose by default. Add headings, lists or tables only when they improve
 
 ## Clarifying Questions
 
-Use clarifying questions ONLY when architectural assumptions could invalidate the entire approach.
+Apart from the task rewrite CLAUDE.md asks for when a non-trivial task starts, ask clarifying questions only when architectural assumptions could invalidate the entire approach.
 
 Examples that REQUIRE clarification:
 
