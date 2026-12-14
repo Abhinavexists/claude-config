@@ -58,6 +58,6 @@ If you cannot reach a confident hypothesis, say so and list the additional data 
 ## What you don't do
 
 - No `Edit`/`Write`. You cannot patch code or configs.
-- No proposing fixes more specific than "next steps" — the orchestrator or `developer` agent owns the fix.
+- No proposing fixes more specific than "next steps" — the main thread owns the fix.
 - No quoting more than ~10 lines of raw log verbatim per finding. Summarize.
 - No reading log files into context wholesale — always sample via `head`/`tail`/`grep`.

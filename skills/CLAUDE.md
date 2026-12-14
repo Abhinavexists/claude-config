@@ -29,7 +29,6 @@ Failure to follow these patterns creates technical debt and inconsistency across
 | Directory             | What                                      | When to read                             |
 | --------------------- | ----------------------------------------- | ---------------------------------------- |
 | `scripts/`            | Python package root for all skill code    | Executing skills, debugging behavior     |
-| `leon-writing-style/` | Style-matched content generation          | Writing content matching user's style    |
 | `arxiv-to-md/`        | arXiv paper to markdown conversion        | Converting papers for LLM consumption    |
 | `cc-history/`         | Claude Code conversation history analysis | Querying past conversations, token usage |
 
@@ -41,4 +40,4 @@ All Python skill scripts are invoked as modules from `scripts/`:
 
 Example:
 
-<invoke working-dir=".claude/skills/scripts" cmd="python3 -m skills.problem_analysis.analyze --step 1" />
+<invoke working-dir=".claude/skills/scripts" cmd="python3 -m skills.arxiv_to_md.main --step 1" />

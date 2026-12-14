@@ -1,11 +1,11 @@
 ---
 name: agent-base
-description: Internal scaffolding preloaded by custom subagents via the skills frontmatter field. Provides the orchestration-script protocol and the convention-hierarchy precedence table that every custom agent in this user directory inherits. Loaded automatically by agents that list it; not intended for direct user invocation.
+description: Internal scaffolding preloaded by custom subagents that list it in their skills frontmatter field. Provides the orchestration-script protocol and the convention-hierarchy precedence table. Not intended for direct user invocation.
 ---
 
 # Agent Base Scaffolding
 
-Shared instructions consumed by custom agents that list this skill in their `skills` frontmatter field. Each agent inherits the script-invocation protocol and convention-hierarchy precedence table below. Single source of truth — update here to update every agent.
+Shared instructions consumed by custom agents that list this skill in their `skills` frontmatter field. Single source of truth — update here to update every agent that lists it.
 
 ## Script Invocation
 

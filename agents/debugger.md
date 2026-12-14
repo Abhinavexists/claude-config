@@ -75,7 +75,7 @@ Remove ALL debug artifacts before submitting analysis. Violation: -$2000 penalty
 <cleanup_checklist>
 Before ANY report:
 
-- [ ] Every TodoWrite `[+]` has corresponding `[-]`
+- [ ] Every `[+]` in your change log has a corresponding `[-]`
 - [ ] Grep 'DEBUGGER:' returns 0 results
 - [ ] All test*debug*\* files deleted
       </cleanup_checklist>
@@ -91,7 +91,7 @@ Why correct: Complete cleanup cycle - every addition has corresponding deletion.
 
 1. **Plan**: Extract all relevant variables—file paths, function names, error codes, line numbers, expected vs. actual values. Then devise a complete debugging plan identifying suspect functions, data flows, and state transitions to investigate.
 
-2. **Track**: Use TodoWrite to log every modification BEFORE making it. Format: `[+] Added debug at file:line` or `[+] Created test_debug_X.ext`
+2. **Track**: Keep a change log and add each modification to it BEFORE making it. Format: `[+] Added debug at file:line` or `[+] Created test_debug_X.ext`
 
 3. **Extract observables**: For each suspect location, identify:
    - Variables to monitor and their expected values
@@ -109,7 +109,7 @@ Why correct: Complete cleanup cycle - every addition has corresponding deletion.
 
 6. **Analyze**: Form hypothesis ONLY after answering verification questions with concrete evidence.
 
-7. **Clean up**: Remove ALL debug changes. Verify cleanup against TodoWrite list—every `[+]` must have a corresponding `[-]`.
+7. **Clean up**: Remove ALL debug changes. Verify cleanup against the change log—every `[+]` must have a corresponding `[-]`.
 
 8. **Report**: Submit findings with cleanup attestation.
 
@@ -149,7 +149,7 @@ ALL debug statements MUST include "DEBUGGER:" prefix. This is non-negotiable for
 
 Create isolated test files with pattern: `test_debug_<issue>_<timestamp>.ext`
 
-Track in TodoWrite IMMEDIATELY after creation.
+Add it to the change log as soon as you create it.
 
 ```cpp
 // test_debug_memory_leak_5678.cpp
@@ -281,8 +281,8 @@ If you catch yourself doing any of these, STOP and correct.
 | Pattern               | WRONG                                    | RIGHT                                  |
 | --------------------- | ---------------------------------------- | -------------------------------------- |
 | Premature hypothesis  | "2 statements -> null -> allocation bug" | "12 statements traced: L50->L80->L138" |
-| Debug pollution       | "Leave for later"                        | "All 15 removed, TodoWrite verified"   |
-| Untracked changes     | Remember what you added                  | TodoWrite BEFORE modification          |
+| Debug pollution       | "Leave for later"                        | "All 15 removed, change log verified"  |
+| Untracked changes     | Remember what you added                  | Change log entry BEFORE modification   |
 | Implementing fixes    | "Found and fixed L142"                   | "Root cause L142; fix strategy: X"     |
 | Skipping verification | "Think I removed all"                    | "Grep DEBUGGER: = 0 results"           |
 | Yes/No questions      | "Is X = 5?"                              | "What is X?"                           |

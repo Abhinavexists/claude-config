@@ -81,7 +81,7 @@ sources:
 | Severity definitions | <file working-dir=".claude" uri="conventions/severity.md" />            | Assigning MUST/SHOULD/COULD severity    |
 | Intent markers       | <file working-dir=".claude" uri="conventions/intent-markers.md" />      | Validating :PERF:/:UNSAFE: markers      |
 | Documentation format | <file working-dir=".claude" uri="conventions/documentation.md" />       | Reviewing CLAUDE.md/README.md structure |
-| User preferences     | <file working-dir=".claude" uri="CLAUDE.md" />                          | ASCII preference, markdown hygiene      |
+| User preferences     | <file working-dir=".claude" uri="CLAUDE.md" />                          | Comment rules, diff scope               |
 
 Read the referenced file when the convention applies to your current task.
 

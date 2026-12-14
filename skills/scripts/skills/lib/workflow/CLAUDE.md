@@ -29,7 +29,6 @@ Workflow/StepDef are metadata containers for introspection. The execution engine
 | Directory     | What                            | When to read                   |
 | ------------- | ------------------------------- | ------------------------------ |
 | `ast/`        | AST nodes, builder, renderer    | XML generation for step output |
-| `formatters/` | Re-exports from ast/ for compat | Use ast/ directly instead      |
 
 ## Test
 
