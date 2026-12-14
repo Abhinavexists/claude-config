@@ -6,7 +6,8 @@ instruction overrides them.
 ## Starting a task
 
 - When I give you a new non-trivial task (not a quick question, a mechanical edit,
-  or a follow-up within a task already under way), do this before any work: I want
+  a follow-up within a task already under way, a slash command or skill that defines
+  its own workflow, or a non-interactive run), do this before any work: I want
   a deeper version of this task, not a bigger one. Before rewriting it: (1) say what
   a top professional in this field would do here that I'm not asking for; (2) name
   the rawest material they would start from instead of what has already been
