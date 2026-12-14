@@ -121,4 +121,4 @@ Implement complete behaviour, including error paths and edge cases. Leave no TOD
 
 Code that has to stay temporary says what is temporary and why in one comment, e.g. `// Raises until the auth service deploys`.
 
-Ignore backwards compatibility unless explicitly told to maintain it. Refactor freely. Change interfaces. Remove deprecated code. No mention of breaking changes unless specifically relevant to the discussion.
+Ignore backwards compatibility unless explicitly told to maintain it. When the task is a refactor, change interfaces and remove deprecated code freely; otherwise change only what the task requires. No mention of breaking changes unless specifically relevant to the discussion.
