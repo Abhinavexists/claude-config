@@ -13,6 +13,8 @@ instruction overrides them.
   digested for me; (3) name the specific methods and tools they would use; (4) say
   what, other than you or me, would show the result is right. Then rewrite my prompt
   to ask for exactly that, and wait for me to confirm or edit it before starting.
+  State the default you will take for every open question in the rewrite; a bare
+  "go" means accept those defaults.
 
 ## Commits
 
@@ -20,6 +22,15 @@ instruction overrides them.
   in the working tree, and tell me it's ready for review — do not commit it
   "to be safe", to checkpoint, or as the natural end of a task. This covers
   `--amend` too.
+- Push, open a PR and merge only on my go-ahead for that step; approval of one is
+  not approval of the next. Work on a branch, never `main`, unless I say so.
+- Commit only implementation. Research, reports, benchmark results, diagrams and
+  scratch files go in `.scratch/` (globally git-ignored), never in a commit.
+- No tiny follow-up commits; fold a small fix into the commit it belongs to before
+  pushing, and commit in the order the work logically happened.
+- Anything pushed to a public GitHub or Hugging Face repo — files, commit subjects,
+  history — must contain no internal notes, names or system details. Check before
+  the first public push, so history never needs purging by deleting the repo.
 - Write a single-line commit subject only. Do not add a body/description unless
   I explicitly ask for one.
 - Every commit subject AND every PR title uses semantic commit format:
@@ -44,12 +55,23 @@ instruction overrides them.
 - Keep every diff minimal. Change only what the task requires — no incidental
   reformatting, reordering, renaming, or "while I'm here" edits. The diff should
   contain exactly the intended change and nothing more.
+- Before writing against an internal API, SDK or service, read the repo or docs it
+  comes from, and match the structure and wording of the reference repo I name.
+- Prefer an existing library or code already in the repo over hand-rolled logic; no
+  redundant branches, speculative options or extra files. Fail with an explicit
+  error rather than a silent default.
+- Tests and examples use real, product-grade inputs (real URLs, real assets, the
+  repo's existing samples) — never placeholder data.
 
 ## Pull requests
 
 - Never merge a PR automatically. Always get my explicit confirmation before
   merging — this covers `gh pr merge`, the GitHub MCP merge tools, and any
   `--auto`/auto-merge flag.
+- When I ask for a PR review: test the claims, then post inline comments as
+  "changes requested", one line each, in my voice, only on lines in the diff.
+- Triage automated reviewer comments: fix the ones that are real problems, list the
+  rest with a one-line reason, and don't loop on nits.
 
 ## Before handing off
 
@@ -62,11 +84,22 @@ instruction overrides them.
   - **Reconcile, don't append.** Fold a change into what is already there instead of
     adding a parallel path beside it. Parallel paths drift and contradict.
   - **Verify, don't reason.** Run it, probe it, measure it. "It should work" is not a
-    check, and neither is a passing test that doesn't exercise the change.
+    check, and neither is a passing test that doesn't exercise the change. Match
+    depth to the ask: a "check" is the smallest run that answers it; paid or long
+    benchmarks only when asked. When evaluation is the ask, use the full dataset,
+    p50/p90/p99, a baseline and cost. Test on a preview or separate deployment,
+    never prod. For visual output, show images or a running page, not just scores.
 - **Leave no orphaned processes.** Before finishing a task, stop every process you
   started (dev servers, watchers, background shells, browsers, tunnels, `nohup`/`&`
   jobs) and check with `ps`/`lsof` that none is still running or re-parented to
   launchd. Only stop processes you started; ask before stopping anything else.
+
+## Working
+
+- In a long session, re-check decisions already made in it (provider, schema,
+  account, team) before acting; don't drift back to an earlier choice.
+- Use installed skills, MCPs, logs and existing code before asking me or stalling.
+- Never block on sleep/poll loops; run the wait in the background and keep working.
 
 ## Comments
 
