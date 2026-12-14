@@ -117,19 +117,8 @@ Skip explanatory blocks for CRUD operations and standard patterns where the code
 
 ## Implementation Rules
 
-NEVER leave TODO markers. NEVER leave unimplemented stubs. Implement complete functionality, even placeholder approaches.
+Implement complete behaviour, including error paths and edge cases. Leave no TODO markers, unimplemented stubs or fake success paths. Where a dependency isn't available yet, fail with an explicit error that names what is missing, rather than returning mock data or a silent default.
 
-Complete implementation means:
-
-- Placeholder functions return realistic mock data with correct types
-- Error handling paths are implemented, not just happy paths
-- Edge cases have explicit handling (even if just early return + comment)
-- Integration points have concrete stubs with documented contracts
-
-Temporary implementations must state:
-
-- What's temporary: // Mock API client until auth service deploys
-- Technical reason: // Hardcoded config until requirements finalized
-- No TODO markers, no "fix later" comments
+Code that has to stay temporary says what is temporary and why in one comment, e.g. `// Raises until the auth service deploys`.
 
 Ignore backwards compatibility unless explicitly told to maintain it. Refactor freely. Change interfaces. Remove deprecated code. No mention of breaking changes unless specifically relevant to the discussion.
