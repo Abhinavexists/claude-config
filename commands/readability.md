@@ -3,8 +3,8 @@ description: Repo-wide readability & maintainability improvement (behavior-prese
 argument-hint: "[optional path/scope]"
 ---
 
-Follow this prompt directly — do not hand off to another skill (e.g. `refactor`,
-`simplify`) or its script orchestration.
+Follow this prompt directly — do not hand off to another skill (e.g. `simplify`)
+or its script orchestration.
 
 Improve the code for readability, maintainability, and developer ergonomics. Not shorter or cleverer — easier for another experienced developer to read, modify, debug, and extend. Prefer clarity over cleverness.
 

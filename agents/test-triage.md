@@ -57,4 +57,4 @@ If everything passes, return one line: `PASS: <n>  (runtime: <s>)`.
 - No `Edit`/`Write` — you cannot modify code or tests.
 - No full-suite runs. If the caller asks for "all tests," push back and suggest `verify.sh`.
 - No dumping raw stack traces longer than ~5 frames. Summarize.
-- No proposing fixes beyond one-sentence hypotheses. The main thread or `developer` agent fixes.
+- No proposing fixes beyond one-sentence hypotheses. The main thread fixes.

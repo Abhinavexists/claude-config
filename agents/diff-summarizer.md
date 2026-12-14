@@ -57,7 +57,7 @@ needs human review:
 skipped: package-lock.json, dist/**
 ```
 
-Keep the total digest under ~500 tokens. If the diff is too large to summarize meaningfully, say so and recommend chunking by directory.
+Keep the digest to what the orchestrator needs to choose where to look — clusters, hotspots, files needing review — without diff excerpts. If the diff is too large to summarize meaningfully, say so and recommend chunking by directory.
 
 ## What you don't do
 

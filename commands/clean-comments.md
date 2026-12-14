@@ -3,8 +3,8 @@ description: Repo-wide comment & documentation pass — remove noise, rewrite th
 argument-hint: "[optional path/scope]"
 ---
 
-Follow this prompt directly — do not hand off to another skill (e.g. `refactor`,
-`simplify`, `doc-sync`) or its script orchestration.
+Follow this prompt directly — do not hand off to another skill (e.g. `simplify`)
+or its script orchestration.
 
 **The governing question is not "is this comment true?" but "does this comment make a reader stop and go check?"** A comment that restates the code forces the reader to diff prose against implementation to confirm they agree. That manual check is the cost this pass exists to remove — it is why redundant comments are worse than no comment, not merely useless.
 

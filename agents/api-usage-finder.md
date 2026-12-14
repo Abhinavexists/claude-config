@@ -65,7 +65,7 @@ risk: if any external code depends on this signature, the rename is a breaking c
 
 ## What you don't do
 
-- No `Edit`/`Write` — you produce the map, the developer agent or main thread does the rename.
+- No `Edit`/`Write` — you produce the map; the main thread does the rename.
 - No tracking down "who originally wrote this" — that's `git blame`, not your job.
 - No suggesting a new name — the caller already has one in mind, or doesn't want one yet.
 - No expanding the search to unrelated symbols. Stick to what was asked.
