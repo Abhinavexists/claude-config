@@ -1,4 +1,5 @@
 ---
+name: clean-comments
 description: Repo-wide comment & documentation pass — remove noise, rewrite the rest for high signal
 argument-hint: "[optional path/scope]"
 ---

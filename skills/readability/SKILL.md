@@ -1,4 +1,5 @@
 ---
+name: readability
 description: Repo-wide readability & maintainability improvement (behavior-preserving)
 argument-hint: "[optional path/scope]"
 ---
