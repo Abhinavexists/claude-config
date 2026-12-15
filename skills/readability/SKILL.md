@@ -13,6 +13,22 @@ Scope: if arguments are given, restrict to `$ARGUMENTS`; otherwise the whole rep
 
 Change something only when it concretely improves one or more of: readability,maintainability, correctness clarity, debuggability, ergonomics, consistency, or reduced complexity. Do not refactor for personal style or stylistic churn.
 
+## Standard
+
+Change code only for a rule it fails; two reviewers applying this table to the same code should reach the same verdict. Comments follow the `clean-comments` standard; a false comment in a file you review is fixed in this pass.
+
+| # | Rule | Fails when |
+|---|---|---|
+| R1 | One name per concept, end to end | The same thing has different names across client, service, env vars or docs |
+| R2 | One computation per value | The same value is computed twice, or by two methods that can disagree |
+| R3 | Reuse, don't re-implement | A helper duplicates one already in the repo (vendored packages kept self-contained are exempt) |
+| R4 | Named constants | A bare number whose meaning or unit isn't obvious at the use site, or a constant whose name states the wrong unit (a literal passed to a parameter whose name already gives its meaning needs no constant) |
+| R5 | No false safety | A guard or call looks protective but can't fire, or a silent default hides a failure that should be an explicit error. Remove a no-op and add a missing log line in the pass; report, don't apply, a fix that would start throwing |
+| R6 | Types, not casts | `as any` or `!` where the types already fit |
+| R7 | No dead code | Unused exports, unreachable branches, or commented-out code (an export used only by tests, or a type in another export's signature, is not dead) |
+| R8 | Tests can fail and don't flake | An assertion that can't fail or also passes on an unrelated failure, wall-clock timing in a unit test, or placeholder inputs where the I/O they feed isn't stubbed |
+| R9 | Formatting is the formatter's | Hand formatting, or a diff the project formatter would change |
+
 For `.py`/`.ts`/`.js`/`.rs` files, also apply the language idioms in `~/.claude/conventions/languages/<lang>.md` (e.g. Pythonic constructs and exception handling; TS type-narrowing and no floating promises; Rust `Result`/`?` over `unwrap` and iterator adapters) — reference only; this stays a self-contained pass.
 
 Improve:

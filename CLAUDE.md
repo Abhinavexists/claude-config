@@ -131,3 +131,5 @@ instruction overrides them.
 
 - `/clean-comments` — repo-wide sweep applying the Comments rules above to existing code.
 - `/readability` — repo-wide readability & maintainability improvement.
+- Both skills (`~/.claude/skills/<name>/SKILL.md`) hold the full Standard table: each rule
+  with the test that fails it. Judge comments and readability by those tables.

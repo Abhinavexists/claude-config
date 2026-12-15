@@ -11,6 +11,24 @@ or its script orchestration.
 
 **Read the file before judging any comment in it.** Open it, understand what it does, then decide. Never pattern-match a comment in isolation: the same sentence is noise above a self-evident assignment and load-bearing above a workaround.
 
+## Standard
+
+A comment stays only if it passes every check; two reviewers applying this table to the same comment should reach the same verdict.
+
+| # | Check | Fails when |
+|---|---|---|
+| C1 | Says what the code can't | It restates the name, the signature or the line below it |
+| C2 | One line, readable alone | Two or more lines where one carries the fact, or a one-liner that leans on a term only the deleted text explained |
+| C3 | True now | It contradicts the code, a measurement, or itself; when you delete a stale reason, report whether the behaviour it justified still needs one |
+| C4 | No overclaim | It says "never", "always" or "only" without every caller proving it |
+| C5 | Durable | It holds a benchmark figure, latency, price or provider name that can change while the code doesn't (test-fixture and file-format numbers are not perishable) |
+| C6 | Describes the code, not its history | "previously", "now", "legacy", "changed from", or PR narration; that belongs in the commit message. If the reason is parity with other code, name code a reader can open |
+| C7 | On the line it describes | It is stranded above code it no longer describes |
+| C8 | Not disabled code | It is commented-out code |
+| C9 | Load-bearing "why" survives | An edit drops the reason for a workaround, a constraint, or a branch that treats one case differently, or the dependency version that dates a workaround |
+| C10 | Vendored deviations are marked | Vendored code is edited without a `DEVIATION from the vendored original:` note |
+| C11 | Contract docs match behaviour | A doc comment on a consumed surface promises a return or error the code doesn't give |
+
 **The unit is one line.** A comment is one line. A docstring is one line. Multi-line is an exception that must be earned, and in a clean repo it is rare — typically a module docstring (one summary line, blank line, two or three lines of orientation) or a signature whose tensor shapes or wire format genuinely need them. If you are writing a second paragraph on a function, the facts belong in a design doc with a pointer from the code, not in the docstring.
 
 **Compress first; delete second.** The primary edit is collapsing a comment to its load-bearing line, not removing it. The highest-yield transform: a two- or three-line block comment above a statement becomes a short trailing comment on the statement itself.
@@ -25,7 +43,7 @@ Delete outright only when even one line would add nothing: a docstring restating
 
 **Point, do not restate.** When a fact has a home elsewhere — a design record, an ADR, a setup doc, a named function, a constant, a guard clause, an error message that computes its own limit — reference it or drop the prose. `(ADR-028)` beats a paragraph reproducing the decision, and it cannot drift. A fact the code states plainly may be dropped from prose entirely, including real behavioural contracts: if a function guards its own preconditions and raises, the docstring need not list them.
 
-**Exception: surface consumed from outside.** For a published package, plugin interface, or wire contract, the caller reads the signature and the docs, never the guard. There the docstring *is* the fact's home — document the contract, parameters, return behaviour, exceptions and usage constraints, and cut only genuine restatement of the name.
+**Exception: surface consumed from outside the repo.** Callers inside the repo can read the body; this covers only outside callers. For a published package, plugin interface, or wire contract, the caller reads the signature and the docs, never the guard. There the docstring *is* the fact's home — document the contract, parameters, return behaviour, exceptions and usage constraints, and cut only genuine restatement of the name.
 
 **Do not rewrite for style.** Voice, capitalisation, punctuation and dash conventions are not defects. Mixed sentence case across a file is not a finding. Edit a comment because it is long, wrong, or redundant — never because it reads differently from its neighbour.
 
