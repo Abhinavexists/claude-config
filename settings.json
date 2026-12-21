@@ -195,7 +195,7 @@
     "rust-analyzer-lsp@claude-plugins-official": true,
     "huggingface-skills@claude-plugins-official": true,
     "session-report@claude-plugins-official": true,
-    "github@claude-plugins-official": true,
+    "github@claude-plugins-official": false,
     "llm-application-dev@claude-code-workflows": true,
     "llm-finetuning@claude-code-workflows": true,
     "machine-learning-ops@claude-code-workflows": true,
