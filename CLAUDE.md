@@ -1,13 +1,14 @@
 # Global working preferences
 
-Apply these in every repository unless a project's own CLAUDE.md or an explicit
-instruction overrides them.
+Apply these in every repository unless a project's own CLAUDE.md or AGENTS.md, or an
+explicit instruction, overrides them. Claude, Codex and Gemini all read this file.
 
 ## Starting a task
 
 - When I give you a new non-trivial task (not a quick question, a mechanical edit,
   a follow-up within a task already under way, a slash command or skill that defines
-  its own workflow, or a non-interactive run), do this before any work: I want
+  its own workflow, a task another agent delegates to you, or a non-interactive
+  run), do this before any work: I want
   a deeper version of this task, not a bigger one. Before rewriting it: (1) say what
   a top professional in this field would do here that I'm not asking for; (2) name
   the rawest material they would start from instead of what has already been
@@ -101,6 +102,12 @@ instruction overrides them.
   account, team) before acting; don't drift back to an earlier choice.
 - Use installed skills, MCPs, logs and existing code before asking me or stalling.
 - Never block on sleep/poll loops; run the wait in the background and keep working.
+- Lead with the result or blocker, and separate verified facts from inference.
+- When I ask for a diagnosis, report the cause; don't change code unless I ask for the fix.
+- Confirm before destructive or external actions (deleting, deploying, sending, buying),
+  and never overwrite or discard changes you didn't make.
+- Never expose credentials, pipe remote scripts into a shell, bypass security controls,
+  or force-push a protected or default branch.
 
 ## Comments
 
@@ -131,3 +138,5 @@ instruction overrides them.
 
 - `/clean-comments` — repo-wide sweep applying the Comments rules above to existing code.
 - `/readability` — repo-wide readability & maintainability improvement.
+- Both skills (`~/.claude/skills/<name>/SKILL.md`) hold the full Standard table: each rule
+  with the test that fails it. Judge comments and readability by those tables.
